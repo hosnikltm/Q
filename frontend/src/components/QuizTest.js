@@ -30,8 +30,14 @@ const QuizTest = () => {
       navigate('/');
       return;
     }
-    loadNextQuestion();
+    initializeAvailableVerses();
   }, []);
+  
+  useEffect(() => {
+    if (availableVerses.length > 0) {
+      loadNextQuestion();
+    }
+  }, [availableVerses]);
 
   const initializeAvailableVerses = () => {
     const verses = [];
