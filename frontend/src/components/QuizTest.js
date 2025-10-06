@@ -287,24 +287,7 @@ const QuizTest = () => {
         <button 
           data-testid="finish-quiz-btn"
           className="btn-danger px-8 py-3 text-lg mx-2"
-          onClick={() => {
-            if (quizStats.questionNumber > 1) {
-              // If there were previous questions, ask for final evaluation
-              setShowEvaluation(true);
-              // Override the evaluation handler for final question
-              setTimeout(() => {
-                const evaluationBtns = document.querySelectorAll('[data-testid^="answer-"]');
-                evaluationBtns.forEach(btn => {
-                  btn.onclick = (e) => {
-                    const isCorrect = btn.getAttribute('data-testid') === 'answer-correct-btn';
-                    handleFinalEvaluation(isCorrect);
-                  };
-                });
-              }, 100);
-            } else {
-              handleQuizEnd();
-            }
-          }}
+          onClick={handleFinishQuiz}
         >
           إنهاء الاختبار
         </button>
