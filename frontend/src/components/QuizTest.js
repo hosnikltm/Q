@@ -19,6 +19,7 @@ const QuizTest = () => {
   });
   const [showEvaluation, setShowEvaluation] = useState(false);
   const [quizEnded, setQuizEnded] = useState(false);
+  const [isFinalEvaluation, setIsFinalEvaluation] = useState(false);
 
   const quizConfig = location.state;
 
