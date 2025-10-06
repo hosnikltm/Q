@@ -70,18 +70,31 @@ const QuizTest = () => {
   };
 
   const handleAnswerEvaluation = (isCorrect) => {
-    setQuizStats(prev => ({
-      ...prev,
-      questionNumber: prev.questionNumber + 1,
-      correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
-      incorrectAnswers: prev.incorrectAnswers + (isCorrect ? 0 : 1)
-    }));
-    setShowEvaluation(false);
-    
-    // Load next question after a short delay
-    setTimeout(() => {
-      loadNextQuestion();
-    }, 500);
+    if (isFinalEvaluation) {
+      // This is the final evaluation - end the quiz
+      setQuizStats(prev => ({
+        ...prev,
+        correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
+        incorrectAnswers: prev.incorrectAnswers + (isCorrect ? 0 : 1)
+      }));
+      setQuizEnded(true);
+      setShowEvaluation(false);
+      setIsFinalEvaluation(false);
+    } else {
+      // Regular evaluation - continue with next question
+      setQuizStats(prev => ({
+        ...prev,
+        questionNumber: prev.questionNumber + 1,
+        correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
+        incorrectAnswers: prev.incorrectAnswers + (isCorrect ? 0 : 1)
+      }));
+      setShowEvaluation(false);
+      
+      // Load next question after a short delay
+      setTimeout(() => {
+        loadNextQuestion();
+      }, 500);
+    }
   };
 
   const handleNextQuestion = () => {
