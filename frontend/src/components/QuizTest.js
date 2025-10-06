@@ -105,13 +105,15 @@ const QuizTest = () => {
     setQuizEnded(true);
   };
 
-  const handleFinalEvaluation = (isCorrect) => {
-    setQuizStats(prev => ({
-      ...prev,
-      correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
-      incorrectAnswers: prev.incorrectAnswers + (isCorrect ? 0 : 1)
-    }));
-    setQuizEnded(true);
+  const handleFinishQuiz = () => {
+    if (quizStats.questionNumber > 1) {
+      // If there were previous questions, ask for final evaluation
+      setIsFinalEvaluation(true);
+      setShowEvaluation(true);
+    } else {
+      // No questions answered yet, end quiz immediately
+      setQuizEnded(true);
+    }
   };
 
   const calculateScore = () => {
