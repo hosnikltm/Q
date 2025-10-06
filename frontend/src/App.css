@@ -173,17 +173,59 @@
   transition: width 0.3s ease;
 }
 
+/* Touch and mobile optimizations */
+.quiz-container {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .quiz-container {
-    padding: 16px;
+    padding: 12px;
   }
   
   .arabic-text {
     font-size: 1.125rem;
+    line-height: 1.6;
   }
   
   .setup-card {
-    padding: 24px 20px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+  }
+  
+  .verse-display {
+    padding: 20px 16px;
+    margin: 16px 0;
+  }
+  
+  .question-card {
+    padding: 16px;
+    margin: 12px 0;
+  }
+  
+  .btn-primary, .btn-success, .btn-danger {
+    padding: 14px 20px;
+    font-size: 16px;
+    margin: 8px 4px;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .arabic-text {
+    font-size: 1rem;
+  }
+  
+  .setup-card {
+    padding: 16px 12px;
+  }
+  
+  .btn-primary, .btn-success, .btn-danger {
+    width: 100%;
+    margin: 8px 0;
   }
 }
