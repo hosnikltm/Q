@@ -308,6 +308,25 @@ const QuizTest = () => {
             <span className="arabic-text">خاطئة: {quizStats.incorrectAnswers}</span>
           </div>
         </div>
+        
+        {/* Progress Bar */}
+        <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
+          <div 
+            className="progress-bar h-3 rounded-full transition-all duration-500 ease-out" 
+            style={{ 
+              width: `${Math.min(100, (quizStats.usedVerses.size / Math.max(1, quizStats.totalAvailableVerses)) * 100)}%` 
+            }}
+          ></div>
+        </div>
+        
+        <div className="text-center text-sm text-gray-500">
+          <p className="arabic-text">
+            تمت مراجعة {quizStats.usedVerses.size} من {quizStats.totalAvailableVerses} آية
+          </p>
+          <p className="text-xs mt-1 text-blue-600">
+            💡 اسحب يساراً للسؤال التالي، أو لأعلى لإنهاء الاختبار
+          </p>
+        </div>
       </div>
 
       {/* Question */}
