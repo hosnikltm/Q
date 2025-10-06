@@ -189,12 +189,15 @@ const QuizTest = () => {
   }
 
   // Show evaluation dialog
-  if (showEvaluation && currentQuestion) {
+  if (showEvaluation) {
+    const evaluationTitle = isFinalEvaluation ? "تقييم الإجابة الأخيرة" : "تقييم الإجابة";
+    const evaluationText = isFinalEvaluation ? "هل كانت إجابتك الأخيرة صحيحة؟" : "هل كانت إجابتك صحيحة؟";
+    
     return (
       <div className="quiz-container py-8">
         <div className="setup-card text-center fade-in">
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 arabic-heading">تقييم الإجابة</h3>
-          <p className="text-lg text-gray-700 mb-8 arabic-text">هل كانت إجابتك صحيحة؟</p>
+          <h3 className="text-2xl font-bold text-gray-800 mb-6 arabic-heading">{evaluationTitle}</h3>
+          <p className="text-lg text-gray-700 mb-8 arabic-text">{evaluationText}</p>
           
           <div className="space-x-4 space-x-reverse">
             <button 
