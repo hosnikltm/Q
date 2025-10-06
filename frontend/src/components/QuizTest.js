@@ -15,8 +15,10 @@ const QuizTest = () => {
     questionNumber: 1,
     correctAnswers: 0,
     incorrectAnswers: 0,
-    usedVerses: new Set()
+    usedVerses: new Set(),
+    totalAvailableVerses: 0
   });
+  const [availableVerses, setAvailableVerses] = useState([]);
   const [showEvaluation, setShowEvaluation] = useState(false);
   const [quizEnded, setQuizEnded] = useState(false);
   const [isFinalEvaluation, setIsFinalEvaluation] = useState(false);
