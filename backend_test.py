@@ -163,8 +163,8 @@ class QuranQuizAPITester:
     def test_invalid_endpoints(self):
         """Test invalid endpoints for proper error handling"""
         tests = [
-            ("Invalid Surah ID", "GET", "surah/999", 404),
-            ("Invalid Verse", "GET", "verse/1/999", 404),
+            ("Invalid Surah ID", "GET", "surah/999", 404, None),
+            ("Invalid Verse", "GET", "verse/1/999", 404, None),
             ("Invalid Quiz Range", "POST", "quiz/question", 400, {"start_surah": 999, "start_verse": 1, "end_surah": 999, "end_verse": 1})
         ]
         
