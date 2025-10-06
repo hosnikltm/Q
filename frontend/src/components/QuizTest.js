@@ -148,6 +148,28 @@ const QuizTest = () => {
     }
   };
 
+  // Swipe handlers for mobile experience
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      if (!showEvaluation && !quizEnded && !loading) {
+        handleNextQuestion();
+      }
+    },
+    onSwipedRight: () => {
+      if (!showEvaluation && !quizEnded && !loading && quizStats.questionNumber > 1) {
+        // Go back to setup (optional)
+        navigate('/');
+      }
+    },
+    onSwipedUp: () => {
+      if (!showEvaluation && !quizEnded && !loading) {
+        handleFinishQuiz();
+      }
+    },
+    preventDefaultTouchmoveEvent: true,
+    trackMouse: true
+  });
+
   const calculateScore = () => {
     const total = quizStats.correctAnswers + quizStats.incorrectAnswers;
     return total > 0 ? Math.round((quizStats.correctAnswers / total) * 100) : 0;
