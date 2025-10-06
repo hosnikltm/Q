@@ -33,29 +33,52 @@ const QuizTest = () => {
     loadNextQuestion();
   }, []);
 
+  const initializeAvailableVerses = () => {
+    const verses = [];
+    for (let surahId = quizConfig.startSurah; surahId <= quizConfig.endSurah; surahId++) {
+      // This would need actual verse counts, but for demo we'll use the ranges
+      const verseStart = surahId === quizConfig.startSurah ? quizConfig.startVerse : 1;
+      const verseEnd = surahId === quizConfig.endSurah ? quizConfig.endVerse : 
+                      (surahId === 1 ? 7 : surahId === 2 ? 5 : 7); // Demo data limits
+      
+      for (let verseNum = verseStart; verseNum <= verseEnd; verseNum++) {
+        verses.push({ surahId, verseNumber: verseNum, key: `${surahId}_${verseNum}` });
+      }
+    }
+    setAvailableVerses(verses);
+    setQuizStats(prev => ({ ...prev, totalAvailableVerses: verses.length }));
+  };
+
   const loadNextQuestion = async () => {
     setLoading(true);
     try {
+      // Get unused verses
+      const unusedVerses = availableVerses.filter(verse => 
+        !quizStats.usedVerses.has(verse.key)
+      );
+      
+      if (unusedVerses.length === 0) {
+        toast.error('انتهت جميع الآيات المتاحة في النطاق المحدد');
+        handleQuizEnd();
+        return;
+      }
+      
+      // Select random unused verse
+      const randomVerse = unusedVerses[Math.floor(Math.random() * unusedVerses.length)];
+      
       const response = await axios.post(`${API}/quiz/question`, {
-        start_surah: quizConfig.startSurah,
-        start_verse: quizConfig.startVerse,
-        end_surah: quizConfig.endSurah,
-        end_verse: quizConfig.endVerse
+        start_surah: randomVerse.surahId,
+        start_verse: randomVerse.verseNumber,
+        end_surah: randomVerse.surahId,
+        end_verse: randomVerse.verseNumber
       });
       
       const newQuestion = response.data;
-      const verseKey = `${newQuestion.surah_id}_${newQuestion.verse_number}`;
-      
-      // Check if this verse was already used (avoid duplicates in small ranges)
-      if (quizStats.usedVerses.has(verseKey) && quizStats.usedVerses.size < 10) {
-        // Try again for small quiz ranges
-        return loadNextQuestion();
-      }
       
       setCurrentQuestion(newQuestion);
       setQuizStats(prev => ({
         ...prev,
-        usedVerses: new Set([...prev.usedVerses, verseKey])
+        usedVerses: new Set([...prev.usedVerses, randomVerse.key])
       }));
       
     } catch (error) {
