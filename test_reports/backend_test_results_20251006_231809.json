@@ -1,0 +1,311 @@
+{
+  "summary": {
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "success_rate": 100.0,
+    "timestamp": "2025-10-06T23:18:09.886690"
+  },
+  "test_results": [
+    {
+      "test_name": "API Root",
+      "endpoint": "",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "Quran Quiz API - Ready"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Initialize Database",
+      "endpoint": "init-data",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "Database initialized successfully with Quran data"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get All Surahs",
+      "endpoint": "surahs",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": 1,
+          "name_ar": "الفاتحة",
+          "name_en": "Al-Fatihah",
+          "verse_count": 7
+        },
+        {
+          "id": 2,
+          "name_ar": "البقرة",
+          "name_en": "Al-Baqarah",
+          "verse_count": 5
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Get Surah 1",
+      "endpoint": "surah/1",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": 1,
+        "name_ar": "الفاتحة",
+        "name_en": "Al-Fatihah",
+        "verse_count": 7
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Surah 2",
+      "endpoint": "surah/2",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": 2,
+        "name_ar": "البقرة",
+        "name_en": "Al-Baqarah",
+        "verse_count": 5
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Verses for Surah 1",
+      "endpoint": "surah/1/verses",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "3b7b683a-1169-4fc8-b298-c15c7effc8f6",
+          "surah_id": 1,
+          "verse_number": 1,
+          "verse_text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ"
+        },
+        {
+          "id": "eb79df38-c79c-4bc0-bcd3-d6dbce5bff8f",
+          "surah_id": 1,
+          "verse_number": 2,
+          "verse_text": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
+        },
+        {
+          "id": "5c958361-7e90-4107-b2d4-de448a591a44",
+          "surah_id": 1,
+          "verse_number": 3,
+          "verse_text": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
+        },
+        {
+          "id": "89a7c941-5aa6-4048-8cf2-bb3738f8e219",
+          "surah_id": 1,
+          "verse_number": 4,
+          "verse_text": "مَـٰلِكِ يَوْمِ ٱلدِّينِ"
+        },
+        {
+          "id": "40c75547-a385-4902-9a77-94f315e37c80",
+          "surah_id": 1,
+          "verse_number": 5,
+          "verse_text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
+        },
+        {
+          "id": "598a8f29-d231-49df-8aa3-3783129b9c46",
+          "surah_id": 1,
+          "verse_number": 6,
+          "verse_text": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+        },
+        {
+          "id": "6b1e6f6c-1584-4e6a-b3b6-78a05637e5a8",
+          "surah_id": 1,
+          "verse_number": 7,
+          "verse_text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Get Verses for Surah 2",
+      "endpoint": "surah/2/verses",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "2ec27bf7-ebd3-4736-9d9c-d163e8fdf7ab",
+          "surah_id": 2,
+          "verse_number": 1,
+          "verse_text": "الم"
+        },
+        {
+          "id": "66d11ca4-4b1d-4aba-b030-273d481d0cc6",
+          "surah_id": 2,
+          "verse_number": 2,
+          "verse_text": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ"
+        },
+        {
+          "id": "3cad16b5-c1d4-48e8-8ad1-336654c589c4",
+          "surah_id": 2,
+          "verse_number": 3,
+          "verse_text": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ"
+        },
+        {
+          "id": "32d879b3-ed63-46f5-a99e-3a220103765c",
+          "surah_id": 2,
+          "verse_number": 4,
+          "verse_text": "وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ"
+        },
+        {
+          "id": "198e44c5-cf29-4850-981e-d3d3895d7440",
+          "surah_id": 2,
+          "verse_number": 5,
+          "verse_text": "أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Get Verse 1:1",
+      "endpoint": "verse/1/1",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "3b7b683a-1169-4fc8-b298-c15c7effc8f6",
+        "surah_id": 1,
+        "verse_number": 1,
+        "verse_text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Verse 1:7",
+      "endpoint": "verse/1/7",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "6b1e6f6c-1584-4e6a-b3b6-78a05637e5a8",
+        "surah_id": 1,
+        "verse_number": 7,
+        "verse_text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Verse 2:1",
+      "endpoint": "verse/2/1",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "2ec27bf7-ebd3-4736-9d9c-d163e8fdf7ab",
+        "surah_id": 2,
+        "verse_number": 1,
+        "verse_text": "الم"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Quiz Question",
+      "endpoint": "quiz/question",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "question_text": "أكمل هذه الآية",
+        "surah_id": 1,
+        "verse_number": 4,
+        "verse_text": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "surah_name": "الفاتحة"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Quiz Question",
+      "endpoint": "quiz/question",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "question_text": "ما هي الآية التي تأتي قبل هذه الآية؟",
+        "surah_id": 2,
+        "verse_number": 3,
+        "verse_text": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ",
+        "surah_name": "البقرة"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Quiz Question",
+      "endpoint": "quiz/question",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "question_text": "ما معنى هذه الآية؟",
+        "surah_id": 2,
+        "verse_number": 2,
+        "verse_text": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ",
+        "surah_name": "البقرة"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Invalid Surah ID",
+      "endpoint": "surah/999",
+      "method": "GET",
+      "expected_status": 404,
+      "actual_status": 404,
+      "success": true,
+      "response_data": {
+        "detail": "Surah not found"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Invalid Verse",
+      "endpoint": "verse/1/999",
+      "method": "GET",
+      "expected_status": 404,
+      "actual_status": 404,
+      "success": true,
+      "response_data": {
+        "detail": "Verse not found"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Invalid Quiz Range",
+      "endpoint": "quiz/question",
+      "method": "POST",
+      "expected_status": 400,
+      "actual_status": 400,
+      "success": true,
+      "response_data": {
+        "detail": "No verses found in specified range"
+      },
+      "error": null
+    }
+  ]
+}
