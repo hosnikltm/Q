@@ -293,7 +293,7 @@ const QuizTest = () => {
 
   // Main quiz interface
   return (
-    <div className="quiz-container py-8">
+    <div {...swipeHandlers} className="quiz-container py-8 min-h-screen">
       {/* Header with progress */}
       <div className="setup-card mb-6 fade-in">
         <div className="flex justify-between items-center mb-4">
